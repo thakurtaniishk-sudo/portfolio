@@ -1,0 +1,403 @@
+
+/* =================================
+   GLOBAL SCROLL ANIMATED BACKGROUND
+================================== */
+
+.scroll-animated-background {
+  --background-hue: 265;
+  --scroll-offset: 0px;
+  --scroll-rotation: 0deg;
+  --mouse-x: 0px;
+  --mouse-y: 0px;
+
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+
+  background: #030712;
+}
+
+/* =================================
+   ANIMATED AURORA LIGHTS
+================================== */
+
+.space-aurora {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.aurora-one {
+  width: 650px;
+  height: 650px;
+  top: -15%;
+  left: -15%;
+
+  background: hsl(
+    var(--background-hue),
+    85%,
+    48%
+  );
+
+  opacity: 0.18;
+
+  transform: translate3d(
+    calc(var(--scroll-offset) + var(--mouse-x)),
+    var(--mouse-y),
+    0
+  );
+
+  animation: auroraPulse 8s ease-in-out infinite;
+}
+
+.aurora-two {
+  width: 700px;
+  height: 700px;
+  right: -20%;
+  bottom: -20%;
+
+  background: hsl(
+    calc(var(--background-hue) - 75),
+    90%,
+    45%
+  );
+
+  opacity: 0.15;
+
+  transform: translate3d(
+    calc(var(--scroll-offset) * -1),
+    calc(var(--scroll-offset) * -0.5),
+    0
+  );
+
+  animation: auroraPulse 10s ease-in-out infinite;
+}
+
+.aurora-three {
+  width: 450px;
+  height: 450px;
+  top: 40%;
+  left: 35%;
+
+  background: hsl(
+    calc(var(--background-hue) + 40),
+    80%,
+    45%
+  );
+
+  opacity: 0.08;
+
+  transform: translate3d(
+    var(--mouse-x),
+    var(--mouse-y),
+    0
+  );
+
+  animation: auroraPulse 12s ease-in-out infinite;
+}
+
+@keyframes auroraPulse {
+  0%,
+  100% {
+    scale: 1;
+  }
+
+  50% {
+    scale: 1.25;
+  }
+}
+
+/* =================================
+   FUTURISTIC MOVING GRID
+================================== */
+
+.space-grid {
+  position: absolute;
+  inset: -100%;
+
+  background-image:
+    linear-gradient(
+      hsla(
+        var(--background-hue),
+        85%,
+        65%,
+        0.07
+      ) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      hsla(
+        var(--background-hue),
+        85%,
+        65%,
+        0.07
+      ) 1px,
+      transparent 1px
+    );
+
+  background-size: 65px 65px;
+
+  transform:
+    perspective(700px)
+    rotateX(55deg)
+    translateY(var(--scroll-offset));
+
+  mask-image: radial-gradient(
+    ellipse at center,
+    black 10%,
+    transparent 65%
+  );
+
+  animation: gridMovement 18s linear infinite;
+}
+
+@keyframes gridMovement {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 0 65px;
+  }
+}
+
+/* =================================
+   ROTATING SPACE ORBIT
+================================== */
+
+.space-orbit {
+  position: absolute;
+  width: 75vw;
+  height: 75vw;
+  top: 50%;
+  left: 50%;
+
+  border: 1px dashed
+    hsla(
+      var(--background-hue),
+      85%,
+      65%,
+      0.1
+    );
+
+  border-radius: 50%;
+
+  transform:
+    translate(-50%, -50%)
+    rotate(var(--scroll-rotation));
+
+  box-shadow:
+    0 0 80px
+    hsla(
+      var(--background-hue),
+      85%,
+      50%,
+      0.05
+    );
+}
+
+/* =================================
+   CANVAS PARTICLES
+================================== */
+
+.space-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* =================================
+   CINEMATIC VIGNETTE
+================================== */
+
+.space-vignette {
+  position: absolute;
+  inset: 0;
+
+  background: radial-gradient(
+    ellipse at center,
+    transparent 30%,
+    rgba(3, 7, 18, 0.55) 100%
+  );
+
+  pointer-events: none;
+}
+
+/* =================================
+   KEEP CONTENT ABOVE BACKGROUND
+================================== */
+
+.portfolio {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background: transparent;
+}
+
+.portfolio main {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
+.portfolio-section {
+  background: transparent;
+}
+
+/* =================================
+   MOBILE OPTIMIZATION
+================================== */
+
+@media (max-width: 768px) {
+  .space-aurora {
+    filter: blur(85px);
+  }
+
+  .aurora-one,
+  .aurora-two {
+    width: 350px;
+    height: 350px;
+  }
+
+  .aurora-three {
+    width: 250px;
+    height: 250px;
+  }
+
+  .space-grid {
+    background-size: 45px 45px;
+  }
+
+  .space-orbit {
+    width: 120vw;
+    height: 120vw;
+  }
+}
+
+/* =================================
+   REDUCED MOTION SUPPORT
+================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .space-aurora,
+  .space-grid {
+    animation: none !important;
+  }
+}
+
+/* =====================================
+   ENHANCED SCROLL COLOR TRANSITIONS
+===================================== */
+
+.scroll-animated-background {
+  background:
+    radial-gradient(
+      ellipse at 15% 20%,
+      hsla(var(--background-hue), 85%, 30%, 0.65),
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse at 85% 80%,
+      hsla(
+        calc(var(--background-hue) + 35),
+        90%,
+        25%,
+        0.55
+      ),
+      transparent 65%
+    ),
+    hsl(var(--background-hue), 55%, 7%);
+}
+
+/* Stronger aurora lighting */
+
+.scroll-animated-background .aurora-one {
+  opacity: 0.40;
+  filter: blur(110px);
+
+  background: hsl(
+    var(--background-hue),
+    95%,
+    50%
+  );
+}
+
+.scroll-animated-background .aurora-two {
+  opacity: 0.32;
+  filter: blur(120px);
+
+  background: hsl(
+    calc(var(--background-hue) + 40),
+    90%,
+    45%
+  );
+}
+
+.scroll-animated-background .aurora-three {
+  opacity: 0.22;
+
+  background: hsl(
+    calc(var(--background-hue) - 30),
+    95%,
+    50%
+  );
+}
+
+/* Make the grid more visible */
+
+.scroll-animated-background .space-grid {
+  opacity: 0.85;
+}
+
+/* Reduce the dark overlay */
+
+.scroll-animated-background .space-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 40%,
+    rgba(3, 7, 18, 0.25) 100%
+  );
+}
+
+/* Prevent solid backgrounds from hiding animation */
+
+.portfolio,
+.portfolio main,
+.portfolio-section,
+.hero,
+#home,
+#about,
+#skills,
+#projects,
+#experience,
+#education,
+#contact {
+  background: transparent !important;
+}
+
+/* Mobile optimization */
+
+@media (max-width: 768px) {
+  .scroll-animated-background .aurora-one {
+    opacity: 0.30;
+    filter: blur(80px);
+  }
+
+  .scroll-animated-background .aurora-two {
+    opacity: 0.25;
+    filter: blur(80px);
+  }
+
+  .scroll-animated-background .aurora-three {
+    opacity: 0.15;
+  }
+}
